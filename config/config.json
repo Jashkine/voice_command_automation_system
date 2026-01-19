@@ -1,0 +1,198 @@
+{
+  "system": {
+    "name": "Military Voice Command Automation System",
+    "version": "1.0.0",
+    "description": "Defense-grade voice command system for tactical operations",
+    "deployed_year": 2021
+  },
+  "audio": {
+    "sample_rate": 16000,
+    "n_mfcc": 13,
+    "n_fft": 2048,
+    "hop_length": 512,
+    "noise_reduction": {
+      "enabled": true,
+      "method": "spectral_subtraction",
+      "alpha": 2.0
+    },
+    "voice_activity_detection": {
+      "enabled": true,
+      "threshold": 0.02
+    }
+  },
+  "asr": {
+    "backend": "hybrid",
+    "language": "en-US",
+    "primary": "google_cloud",
+    "fallback": "pocketsphinx",
+    "confidence_threshold": 0.6,
+    "online_capable": true,
+    "offline_capable": true,
+    "prefer_offline": false
+  },
+  "intent_classification": {
+    "model_type": "random_forest",
+    "neural_model_type": "lstm",
+    "confidence_threshold": 60.0,
+    "entity_extraction": true,
+    "max_alternatives": 3,
+    "training_data_size": 5000,
+    "test_split": 0.2,
+    "validation_split": 0.1
+  },
+  "command_execution": {
+    "require_confirmation": true,
+    "confirmation_timeout": 30,
+    "confirmation_retries": 3,
+    "priority_levels": [
+      "CRITICAL",
+      "HIGH",
+      "NORMAL",
+      "LOW"
+    ],
+    "logging": {
+      "enabled": true,
+      "log_dir": "./logs",
+      "log_level": "INFO",
+      "audit_trail": true
+    },
+    "safety_checks": {
+      "enabled": true,
+      "max_altitude": 120,
+      "max_speed": 50,
+      "geofencing": true
+    }
+  },
+  "supported_intents": [
+    "DRONE_LAUNCH",
+    "DRONE_LAND",
+    "DRONE_NAVIGATE",
+    "DRONE_ALTITUDE",
+    "CAMERA_ZOOM",
+    "CAMERA_PAN",
+    "CAMERA_TILT",
+    "THERMAL_MODE",
+    "ALERT_ACTIVATE",
+    "ALERT_DEACTIVATE",
+    "STATUS_REPORT",
+    "RECORD_START",
+    "RECORD_STOP"
+  ],
+  "systems": {
+    "drone": {
+      "enabled": true,
+      "type": "UAV",
+      "max_flight_time": 60,
+      "max_altitude": 120,
+      "supported_commands": [
+        "LAUNCH",
+        "LAND",
+        "NAVIGATE",
+        "ALTITUDE"
+      ]
+    },
+    "camera": {
+      "enabled": true,
+      "type": "Tactical Surveillance Camera",
+      "modes": [
+        "VISIBLE",
+        "THERMAL",
+        "INFRARED",
+        "NIGHT_VISION"
+      ],
+      "max_zoom": 10.0,
+      "supported_commands": [
+        "ZOOM",
+        "PAN",
+        "TILT",
+        "SET_MODE",
+        "RECORD",
+        "STOP_RECORDING"
+      ]
+    },
+    "alert": {
+      "enabled": true,
+      "type": "Perimeter Alert System",
+      "alert_types": [
+        "GENERAL",
+        "INTRUSION",
+        "PERIMETER",
+        "EMERGENCY"
+      ],
+      "supported_commands": [
+        "ACTIVATE",
+        "DEACTIVATE"
+      ]
+    }
+  },
+  "security": {
+    "authentication": {
+      "enabled": true,
+      "method": "voice_biometric",
+      "enrollment_required": true
+    },
+    "authorization": {
+      "enabled": true,
+      "rbac": true,
+      "command_restrictions": {
+        "DRONE_LAUNCH": "OPERATOR_LEVEL_2",
+        "ALERT_ACTIVATE": "OPERATOR_LEVEL_3",
+        "STATUS_REPORT": "OPERATOR_LEVEL_1"
+      }
+    },
+    "encryption": {
+      "enabled": true,
+      "algorithm": "AES-256",
+      "key_management": "secure_enclave"
+    },
+    "audit_logging": {
+      "enabled": true,
+      "retention_days": 90,
+      "encrypted": true
+    }
+  },
+  "deployment": {
+    "environment": "edge",
+    "internet_required": false,
+    "gpu_acceleration": true,
+    "inference_latency_ms": 500,
+    "max_concurrent_commands": 10,
+    "redundancy": true,
+    "failover_enabled": true
+  },
+  "training": {
+    "dataset": "synthetic_military_commands",
+    "dataset_size": 5000,
+    "augmentation": true,
+    "cross_validation": true,
+    "hyperparameters": {
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "epochs": 20,
+      "dropout": 0.2
+    }
+  },
+  "performance_targets": {
+    "asr_accuracy": 0.95,
+    "intent_classification_accuracy": 0.92,
+    "end_to_end_latency_ms": 1000,
+    "false_positive_rate": 0.02,
+    "availability": 0.999
+  },
+  "defense_applications": {
+    "use_cases": [
+      "Border Surveillance Control",
+      "Drone Fleet Management",
+      "Perimeter Security",
+      "Tactical Operations Center",
+      "Emergency Response Coordination"
+    ],
+    "deployed_by": [
+      "U.S. Department of Defense (DARPA)",
+      "NATO Operations",
+      "Israeli Defense Force (IDF)",
+      "UK Ministry of Defence",
+      "Various International Armed Forces"
+    ]
+  }
+}

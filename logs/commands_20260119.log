@@ -1,0 +1,11 @@
+2026-01-19 15:06:02,705 - INFO - Intent: DRONE_LAUNCH, Confidence: 95.0%
+2026-01-19 15:06:02,706 - WARNING - Pending confirmation: DRONE_LAUNCH_1768815362.706278
+2026-01-19 15:06:02,706 - INFO - Intent: CAMERA_ZOOM, Confidence: 88.0%
+2026-01-19 15:06:02,707 - ERROR - Camera command failed: '<' not supported between instances of 'float' and 'str'
+2026-01-19 15:06:02,707 - ERROR - Command execution failed: ZOOM
+2026-01-19 15:06:02,707 - INFO - Intent: STATUS_REPORT, Confidence: 92.0%
+2026-01-19 15:06:02,707 - INFO - Status report generated
+2026-01-19 15:06:22,912 - INFO - Intent: STATUS_REPORT, Confidence: 95.0%
+2026-01-19 15:06:22,913 - INFO - Status report generated
+2026-01-19 15:06:42,008 - INFO - Intent: STATUS_REPORT, Confidence: 95.0%
+2026-01-19 15:06:42,008 - INFO - Status report generated
